@@ -5,7 +5,7 @@
 - **Weight khởi tạo:** `yolo26n.pt` (COCO), dùng nhất quán ở các vòng.
 - **Bộ test:** 30 ảnh; 79 box `car`, 10 box `truck`, 8 box `pedestrian` (97 box).
 - **Cách chọn 20 ảnh vòng 0:** `al.py init --seed 42` lấy mẫu có seed và luân phiên giữa các đoạn ghi, đồng thời tránh ảnh cùng đoạn cách nhau dưới 3 giây. Lưu ý về quy trình: các box vòng 0 khởi đầu từ prelabel YOLO26n rồi được rà soát, không được vẽ hoàn toàn từ đầu như hướng dẫn lab.
-- **Quy ước tự thêm:** N/A — không ghi nhận quy ước ngoài guideline. Với box trùng ở `d19_129.jpg`, giữ lớp `car` theo quyết định rà nhãn.
+- **Quy ước tự thêm:** Không bổ sung quy ước ngoài guideline. Với hai box trùng ở `d19_129.jpg`, giữ lớp `car` theo quyết định rà nhãn và loại box `truck` bị trùng.
 
 ## 2. Kết quả từng phase
 
@@ -35,4 +35,4 @@ AP50 đo AP theo lớp tại IoU 0,50; mAP50 là trung bình AP50 trên các l�
 ## 5. Giới hạn
 
 - Bộ test 30 ảnh từ ba đoạn ghi có quy mô nhỏ và các frame trong cùng đoạn có thể tương quan, nên metric chưa đại diện cho mọi điều kiện giao thông. Ngoài ra, test ban đầu dùng prelabel YOLO26n trước khi rà nhãn; vì vậy đánh giá không hoàn toàn độc lập với model và cần được diễn giải thận trọng.
-- Dừng ở round2, là vòng bắt buộc cuối trong quy trình chính. N/A — chưa ghi nhận kế hoạch cá nhân cho hai giờ bổ sung; hướng tiếp theo có thể là phân tích lỗi truck/pedestrian và đánh giá trên một bộ test độc lập mới.
+- Dừng ở round2, là vòng bắt buộc cuối trong quy trình chính. **Kế hoạch đề xuất nếu có thêm hai giờ (chưa thực hiện):** dành khoảng 60 phút rà lại các lỗi `truck`/`pedestrian`, tập trung vào pickup bị nhầm lớp ở `d19_037.jpg` và pedestrian bị bỏ sót ở `d19_266.jpg`; dành 40 phút bổ sung và kiểm tra nhãn cho một tập test độc lập chưa dùng prelabel; dành 20 phút đánh giá lại model cuối trên tập test đó và cập nhật phần giới hạn/kết quả trong báo cáo. Kế hoạch này ưu tiên lớp yếu nhất theo AP50 hiện tại (`truck`: 0.534) và khắc phục hạn chế test đã nêu ở trên.
